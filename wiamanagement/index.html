@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO -->
+  <title>WIA Specialist Nodig? Gratis Gekoppeld in 24 uur | WIA Management</title>
+  <meta name="description" content="Heeft u een werknemer in een WIA-traject? Wij koppelen u gratis aan de beste WIA-specialist in uw regio. Bespaar duizenden euro's en vermijd kostbare fouten. Direct aanvragen.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://wiamanagement.nl/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="WIA Specialist Nodig? Gratis Gekoppeld in 24 uur">
+  <meta property="og:description" content="Gratis gekoppeld aan de beste WIA-specialist. Bespaar op uw WIA-kosten en vermijd fouten in het traject.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://wiamanagement.nl/">
+  <meta property="og:locale" content="nl_NL">
+
+  <!-- Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "WIA Management",
+    "url": "https://wiamanagement.nl",
+    "description": "WIA Management koppelt werkgevers gratis aan gecertificeerde WIA-specialisten in Nederland.",
+    "areaServed": "NL",
+    "serviceType": "WIA begeleiding, WIA specialist koppeling"
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- NAVIGATIE -->
+<nav>
+  <div class="container nav-inner">
+    <a href="/" class="logo">WIA<span>Management</span></a>
+    <ul class="nav-links">
+      <li><a href="#hoe-het-werkt">Hoe het werkt</a></li>
+      <li><a href="#voor-wie">Voor wie</a></li>
+      <li><a href="#ervaringen">Ervaringen</a></li>
+      <li><a href="#veelgestelde-vragen">FAQ</a></li>
+      <li><a href="#formulier" class="nav-cta">Gratis aanvragen</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-inner">
+
+    <div class="hero-tekst">
+      <div class="hero-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        Gratis &amp; vrijblijvend
+      </div>
+      <h1>WIA-traject zonder zorgen — bespaar tot <em>duizenden euro's</em> per werknemer</h1>
+      <p class="hero-sub">
+        Heeft u een werknemer die in een WIA-uitkering dreigt te komen? Wij koppelen u binnen 24 uur gratis aan de juiste WIA-specialist — zodat u het traject goed aanpakt en onnodige kosten voorkomt.
+      </p>
+      <div class="hero-trust">
+        <div class="hero-trust-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Binnen 24 uur reactie
+        </div>
+        <div class="hero-trust-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Gecertificeerde specialisten
+        </div>
+        <div class="hero-trust-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          100% gratis voor werkgevers
+        </div>
+      </div>
+    </div>
+
+    <!-- LEADFORMULIER -->
+    <div class="hero-card" id="formulier">
+      <h2>Gratis WIA-specialist aanvragen</h2>
+      <p class="card-sub">Vul in en wij nemen binnen 24 uur contact op</p>
+
+      <form id="leadform" action="/api/lead" method="POST">
+        <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
+        <input type="hidden" name="ref" value="">
+
+        <div class="form-group">
+          <label for="naam">Uw naam *</label>
+          <input type="text" id="naam" name="naam" placeholder="Jan de Vries" required autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label for="bedrijf">Bedrijfsnaam</label>
+          <input type="text" id="bedrijf" name="bedrijf" placeholder="Uw bedrijf BV" autocomplete="organization">
+        </div>
+        <div class="form-group">
+          <label for="email">E-mailadres *</label>
+          <input type="email" id="email" name="email" placeholder="jan@bedrijf.nl" required autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label for="telefoon">Telefoonnummer *</label>
+          <input type="tel" id="telefoon" name="telefoon" placeholder="06-12345678" required autocomplete="tel">
+        </div>
+        <div class="form-group">
+          <label for="situatie">Uw situatie</label>
+          <select id="situatie" name="situatie">
+            <option value="">Selecteer uw situatie</option>
+            <option value="dreigend-wia">Werknemer dreigt WIA in te gaan</option>
+            <option value="al-wia">Werknemer zit al in WIA</option>
+            <option value="eigenrisicodrager">Wij zijn eigenrisicodrager</option>
+            <option value="premie-verlagen">WIA-premie verlagen</option>
+            <option value="anders">Anders / weet niet</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-primary">
+          Gratis specialist aanvragen &rarr;
+        </button>
+        <p class="form-privacy">
+          Uw gegevens worden niet gedeeld met derden zonder toestemming.
+        </p>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<!-- SOCIAL PROOF BALK -->
+<div class="proof-bar">
+  <div class="container proof-bar-inner">
+    <div class="proof-item">
+      <span class="proof-number">200+</span>
+      <span>werkgevers geholpen</span>
+    </div>
+    <div class="proof-item">
+      <span class="proof-number">24u</span>
+      <span>gemiddelde reactietijd</span>
+    </div>
+    <div class="proof-item">
+      <span class="proof-number">€8.400</span>
+      <span>gemiddelde besparing per case</span>
+    </div>
+    <div class="proof-item">
+      <span class="proof-number">100%</span>
+      <span>gratis voor werkgevers</span>
+    </div>
+  </div>
+</div>
+
+<!-- HOE HET WERKT -->
+<section class="steps" id="hoe-het-werkt">
+  <div class="container">
+    <span class="section-label">Werkwijze</span>
+    <h2 class="section-title">In 3 stappen geregeld</h2>
+    <p class="section-sub">Van aanvraag tot gecertificeerde WIA-specialist — wij regelen het voor u.</p>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h3>Aanvraag indienen</h3>
+        <p>Vul het formulier in met uw situatie. Het kost u minder dan 2 minuten en is volledig vrijblijvend.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h3>Wij koppelen u</h3>
+        <p>Binnen 24 uur matchen wij uw situatie met de meest passende WIA-specialist in uw regio.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h3>Bespaar op uw WIA-kosten</h3>
+        <p>De specialist neemt contact met u op voor een gratis kennismaking. U beslist zelf of u verdergaat — zonder verplichtingen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VOOR WIE -->
+<section class="doelgroep" id="voor-wie">
+  <div class="container">
+    <span class="section-label">Voor wie</span>
+    <h2 class="section-title">Herkent u een van deze situaties?</h2>
+    <p class="section-sub">Wij helpen werkgevers in alle fasen van het WIA-traject.</p>
+
+    <div class="doelgroep-grid">
+      <div class="doelgroep-card">
+        <div class="doelgroep-icon">🏢</div>
+        <h3>HR-manager</h3>
+        <p>U heeft een zieke werknemer en weet niet precies welke stappen u moet zetten in het re-integratietraject. Wij koppelen u aan een specialist die het WIA-dossier foutloos beheert.</p>
+      </div>
+      <div class="doelgroep-card">
+        <div class="doelgroep-icon">💼</div>
+        <h3>MKB-ondernemer</h3>
+        <p>Een langdurig zieke werknemer legt een zware druk op uw bedrijf. Wij helpen u de kosten te beheersen en het traject correct te doorlopen — zodat u geen boetes of naheffingen krijgt.</p>
+      </div>
+      <div class="doelgroep-card">
+        <div class="doelgroep-icon">📉</div>
+        <h3>Eigenrisicodrager</h3>
+        <p>Als eigenrisicodrager draagt u de WIA-lasten zelf. Een goede specialist kan uw totale WIA-last aanzienlijk verlagen door slimme begeleiding en tijdige interventies.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="ervaringen">
+  <div class="container">
+    <span class="section-label">Ervaringen</span>
+    <h2 class="section-title">Wat werkgevers zeggen</h2>
+    <p class="section-sub">Echte resultaten van werkgevers die wij hebben geholpen.</p>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <p class="testimonial-tekst">
+          "We hadden al een jaar een medewerker in de ziektewet en wisten niet meer wat onze verplichtingen waren. Via WIA Management werden we binnen een dag gekoppeld aan een specialist die het dossier volledig overnam. Uiteindelijk bespaard op de re-integratiekosten."
+        </p>
+        <span class="testimonial-besparing">&#10003; €6.200 bespaard</span>
+        <div class="testimonial-auteur">
+          <div class="auteur-avatar">MV</div>
+          <div>
+            <div class="auteur-naam">Mark van der Berg</div>
+            <div class="auteur-functie">Directeur, Technisch Installatiebedrijf (32 man)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <p class="testimonial-tekst">
+          "Als HR-manager bij een bedrijf van 75 medewerkers hadden we meerdere WIA-cases tegelijk. De specialist die WIA Management inschakelde kende de wet- en regelgeving tot in detail. Geen verrassingen meer, geen boetes van het UWV."
+        </p>
+        <span class="testimonial-besparing">&#10003; €11.500 bespaard</span>
+        <div class="testimonial-auteur">
+          <div class="auteur-avatar">SL</div>
+          <div>
+            <div class="auteur-naam">Sandra Loeffen</div>
+            <div class="auteur-functie">HR-manager, Logistiek bedrijf</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <p class="testimonial-tekst">
+          "Als eigenrisicodrager betaalden we jarenlang te veel. De WIA-specialist analyseerde ons volledige bestand en vond meerdere cases waar we beter op konden sturen. Het heeft ons aanzienlijk geld bespaard op jaarbasis."
+        </p>
+        <span class="testimonial-besparing">&#10003; €9.800 bespaard</span>
+        <div class="testimonial-auteur">
+          <div class="auteur-avatar">PK</div>
+          <div>
+            <div class="auteur-naam">Peter Kuijpers</div>
+            <div class="auteur-functie">CFO, Productiebedrijf (110 man)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="veelgestelde-vragen">
+  <div class="container">
+    <span class="section-label">Veelgestelde vragen</span>
+    <h2 class="section-title">Alles wat u wilt weten</h2>
+    <p class="section-sub">Heeft u een andere vraag? Neem gerust contact op.</p>
+
+    <div class="faq-lijst">
+      <div class="faq-item">
+        <button class="faq-vraag">
+          Wat kost het om een WIA-specialist aan te vragen?
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-antwoord">
+          Voor werkgevers is onze koppelservice volledig gratis. U betaalt niets voor het aanvragen of de eerste kennismaking met de specialist. De specialist brengt pas kosten in rekening als u besluit samen te werken.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-vraag">
+          Hoe snel word ik gekoppeld aan een specialist?
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-antwoord">
+          Binnen 24 uur na uw aanvraag neemt een van onze partners contact met u op voor een vrijblijvend kennismakingsgesprek. Op werkdagen streven we naar contact binnen dezelfde dag.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-vraag">
+          Wat is het verschil tussen een WIA-specialist en een arbodienst?
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-antwoord">
+          Een arbodienst begeleidt de zieke werknemer vanuit medisch oogpunt. Een WIA-specialist richt zich op het juridische en financiële WIA-dossier: het bewaken van termijnen, het voorkomen van UWV-boetes en het optimaliseren van de WIA-lasten voor de werkgever.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-vraag">
+          Wanneer moet ik een WIA-specialist inschakelen?
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-antwoord">
+          Hoe eerder, hoe beter. Ideaal is vanaf het moment dat een werknemer langer dan 6 weken ziek is. Maar ook als een werknemer al in de WIA zit, of als u als eigenrisicodrager uw lasten wilt optimaliseren, kan een specialist nog veel betekenen.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-vraag">
+          Werken jullie door heel Nederland?
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-antwoord">
+          Ja, ons netwerk van WIA-specialisten en arbodiensten dekt heel Nederland. Wij koppelen u aan een specialist in uw regio, zodat een persoonlijk gesprek altijd mogelijk is.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BLOK -->
+<section class="cta-blok">
+  <div class="container">
+    <h2>Klaar om uw WIA-kosten te verlagen?</h2>
+    <p>Gratis aanvragen. Binnen 24 uur reactie. Geen verplichtingen.</p>
+    <a href="#formulier" class="btn-wit">Gratis specialist aanvragen &rarr;</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="/" class="logo">WIA<span style="color:rgba(255,255,255,.7)">Management</span></a>
+        <p>Wij koppelen werkgevers gratis aan gecertificeerde WIA-specialisten. Snel, betrouwbaar en zonder verplichtingen.</p>
+      </div>
+      <div>
+        <h4>Navigatie</h4>
+        <ul>
+          <li><a href="#hoe-het-werkt">Hoe het werkt</a></li>
+          <li><a href="#voor-wie">Voor wie</a></li>
+          <li><a href="#ervaringen">Ervaringen</a></li>
+          <li><a href="#veelgestelde-vragen">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Juridisch</h4>
+        <ul>
+          <li><a href="/privacy">Privacybeleid</a></li>
+          <li><a href="/disclaimer">Disclaimer</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 WIA Management &mdash; Alle rechten voorbehouden</span>
+      <span>KvK: [uw KvK-nummer]</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

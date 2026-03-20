@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | WIA Management</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #F8FAFC; color: #1A1A2E; font-size: 14px; }
+    .topbar { background: #0055CC; color: white; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
+    .topbar h1 { font-size: 1.1rem; font-weight: 700; }
+    .topbar button { color: rgba(255,255,255,.8); background: none; border: none; cursor: pointer; font-size: 0.85rem; }
+    .topbar button:hover { color: white; }
+    .main { max-width: 1200px; margin: 0 auto; padding: 32px 24px; }
+
+    /* Login */
+    .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+    .login-card { background: white; border-radius: 16px; padding: 40px; max-width: 380px; width: 100%; box-shadow: 0 8px 40px rgba(0,0,0,.1); }
+    .login-card h1 { font-size: 1.5rem; font-weight: 800; margin-bottom: 8px; }
+    .login-card p { color: #64748B; font-size: 0.9rem; margin-bottom: 28px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
+    .form-group input { width: 100%; padding: 11px 14px; border: 1.5px solid #E2E8F0; border-radius: 8px; font-size: 0.95rem; font-family: inherit; }
+    .form-group input:focus { outline: none; border-color: #0055CC; box-shadow: 0 0 0 3px rgba(0,85,204,.1); }
+    .btn { width: 100%; padding: 13px; background: #0055CC; color: white; border: none; border-radius: 8px; font-size: 0.95rem; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .btn:hover { background: #003D99; }
+    .fout { background: #FEF2F2; color: #DC2626; padding: 12px 16px; border-radius: 8px; font-size: 0.9rem; margin-bottom: 20px; }
+
+    /* Stats */
+    .stats-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-bottom: 32px; }
+    .stat-card { background: white; border-radius: 12px; padding: 20px; border: 1px solid #E2E8F0; }
+    .stat-num { font-size: 2rem; font-weight: 800; color: #0055CC; }
+    .stat-label { font-size: 0.82rem; color: #64748B; margin-top: 4px; }
+
+    /* Filters */
+    .filters { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+    .filter-btn { padding: 7px 16px; border-radius: 100px; border: 1.5px solid #E2E8F0; background: white; cursor: pointer; font-size: 0.85rem; font-weight: 600; color: #64748B; transition: all .15s; font-family: inherit; }
+    .filter-btn:hover, .filter-btn.actief { background: #0055CC; color: white; border-color: #0055CC; }
+
+    /* Tabel */
+    .card { background: white; border-radius: 12px; border: 1px solid #E2E8F0; overflow: hidden; }
+    table { width: 100%; border-collapse: collapse; }
+    thead { background: #F8FAFC; }
+    th { text-align: left; padding: 12px 16px; font-size: 0.78rem; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid #E2E8F0; }
+    td { padding: 14px 16px; border-bottom: 1px solid #F1F5F9; vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #FAFBFF; }
+
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 100px; font-size: 0.75rem; font-weight: 700; }
+    .badge-nieuw    { background: #EBF2FF; color: #0055CC; }
+    .badge-contact  { background: #FEF3C7; color: #D97706; }
+    .badge-verkocht { background: #D1FAE5; color: #059669; }
+    .badge-gesloten { background: #F1F5F9; color: #64748B; }
+
+    select.status-select { border: 1px solid #E2E8F0; border-radius: 6px; padding: 4px 8px; font-size: 0.82rem; cursor: pointer; background: white; font-family: inherit; }
+    .naam { font-weight: 600; }
+    .meta { color: #64748B; font-size: 0.82rem; margin-top: 2px; }
+
+    /* Affiliate */
+    .sectie-titel { font-size: 1rem; font-weight: 700; margin-bottom: 16px; margin-top: 32px; }
+    .affiliate-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin-bottom: 32px; }
+    .aff-card { background: white; border: 1px solid #E2E8F0; border-radius: 10px; padding: 16px; }
+    .aff-ref { font-weight: 700; font-size: 0.9rem; margin-bottom: 8px; color: #0055CC; }
+    .aff-stat { display: flex; justify-content: space-between; font-size: 0.82rem; color: #64748B; margin-top: 4px; }
+
+    .leeg { padding: 60px; text-align: center; color: #64748B; }
+  </style>
+</head>
+<body>
+
+<!-- LOGIN SCHERM -->
+<div id="login-scherm" class="login-wrap">
+  <div class="login-card">
+    <h1>Dashboard</h1>
+    <p>WIA Management &mdash; Lead overzicht</p>
+    <div id="login-fout" class="fout" style="display:none">Onjuist wachtwoord.</div>
+    <div class="form-group">
+      <label for="wachtwoord">Wachtwoord</label>
+      <input type="password" id="wachtwoord" placeholder="••••••••" autofocus>
+    </div>
+    <button class="btn" onclick="login()">Inloggen</button>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" style="display:none">
+  <div class="topbar">
+    <h1>WIA Management &mdash; Lead Dashboard</h1>
+    <button onclick="uitloggen()">Uitloggen</button>
+  </div>
+
+  <div class="main">
+    <div class="stats-grid" id="stats-grid">
+      <div class="stat-card"><div class="stat-num" id="s-totaal">—</div><div class="stat-label">Totaal leads</div></div>
+      <div class="stat-card"><div class="stat-num" style="color:#0055CC" id="s-nieuw">—</div><div class="stat-label">Nieuw</div></div>
+      <div class="stat-card"><div class="stat-num" style="color:#D97706" id="s-contact">—</div><div class="stat-label">In contact</div></div>
+      <div class="stat-card"><div class="stat-num" style="color:#059669" id="s-verkocht">—</div><div class="stat-label">Verkocht</div></div>
+      <div class="stat-card"><div class="stat-num" style="color:#64748B" id="s-gesloten">—</div><div class="stat-label">Gesloten</div></div>
+    </div>
+
+    <div id="affiliate-sectie"></div>
+
+    <div class="filters" id="filters">
+      <button class="filter-btn actief" onclick="filterLeads('alle', this)">Alle</button>
+      <button class="filter-btn" onclick="filterLeads('nieuw', this)">Nieuw</button>
+      <button class="filter-btn" onclick="filterLeads('contact', this)">In contact</button>
+      <button class="filter-btn" onclick="filterLeads('verkocht', this)">Verkocht</button>
+      <button class="filter-btn" onclick="filterLeads('gesloten', this)">Gesloten</button>
+    </div>
+
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Contactpersoon</th>
+            <th>Situatie</th>
+            <th>Bron</th>
+            <th>Datum</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="leads-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  let secret = '';
+  let alleLeads = [];
+
+  function login() {
+    secret = document.getElementById('wachtwoord').value;
+    laadData();
+  }
+
+  document.getElementById('wachtwoord').addEventListener('keydown', e => {
+    if (e.key === 'Enter') login();
+  });
+
+  function uitloggen() {
+    secret = '';
+    alleLeads = [];
+    document.getElementById('dashboard').style.display = 'none';
+    document.getElementById('login-scherm').style.display = 'flex';
+    document.getElementById('wachtwoord').value = '';
+  }
+
+  async function laadData() {
+    const res = await fetch(`/api/leads?secret=${encodeURIComponent(secret)}`);
+    if (res.status === 401) {
+      document.getElementById('login-fout').style.display = 'block';
+      return;
+    }
+    const data = await res.json();
+    alleLeads = data.leads;
+
+    // Stats
+    document.getElementById('s-totaal').textContent   = data.stats.totaal;
+    document.getElementById('s-nieuw').textContent    = data.stats.nieuw;
+    document.getElementById('s-contact').textContent  = data.stats.contact;
+    document.getElementById('s-verkocht').textContent = data.stats.verkocht;
+    document.getElementById('s-gesloten').textContent = data.stats.gesloten;
+
+    // Affiliates
+    if (data.affiliates.length > 0) {
+      let html = '<div class="sectie-titel">Affiliate partners</div><div class="affiliate-grid">';
+      data.affiliates.forEach(a => {
+        const conv = a.leads > 0 ? Math.round(a.verkocht / a.leads * 100) : 0;
+        html += `<div class="aff-card">
+          <div class="aff-ref">${esc(a.ref)}</div>
+          <div class="aff-stat"><span>Leads</span><strong>${a.leads}</strong></div>
+          <div class="aff-stat"><span>Verkocht</span><strong>${a.verkocht}</strong></div>
+          <div class="aff-stat"><span>Conversie</span><strong>${conv}%</strong></div>
+        </div>`;
+      });
+      html += '</div>';
+      document.getElementById('affiliate-sectie').innerHTML = html;
+    }
+
+    document.getElementById('login-scherm').style.display = 'none';
+    document.getElementById('dashboard').style.display = 'block';
+    renderLeads(alleLeads);
+  }
+
+  function filterLeads(status, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('actief'));
+    btn.classList.add('actief');
+    const gefilterd = status === 'alle' ? alleLeads : alleLeads.filter(l => l.status === status);
+    renderLeads(gefilterd);
+  }
+
+  function renderLeads(leads) {
+    const tbody = document.getElementById('leads-tbody');
+    if (leads.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="6" class="leeg">Geen leads in deze categorie.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = leads.map(l => `
+      <tr>
+        <td style="color:#64748B">${l.id}</td>
+        <td>
+          <div class="naam">${esc(l.naam)}</div>
+          <div class="meta">${esc(l.bedrijf || '')}</div>
+          <div class="meta"><a href="mailto:${esc(l.email)}" style="color:#0055CC">${esc(l.email)}</a></div>
+          <div class="meta">${esc(l.telefoon || '')}</div>
+        </td>
+        <td><span class="badge badge-nieuw">${esc(l.situatie || '—')}</span></td>
+        <td>${l.ref ? `<span style="color:#0055CC;font-weight:600">${esc(l.ref)}</span>` : '<span style="color:#64748B">Organisch</span>'}</td>
+        <td style="color:#64748B;white-space:nowrap">${formatDatum(l.aangemeld)}</td>
+        <td>
+          <select class="status-select" onchange="updateStatus(${l.id}, this.value)">
+            ${['nieuw','contact','verkocht','gesloten'].map(s =>
+              `<option value="${s}" ${l.status === s ? 'selected' : ''}>${s.charAt(0).toUpperCase()+s.slice(1)}</option>`
+            ).join('')}
+          </select>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  async function updateStatus(id, status) {
+    await fetch('/api/status', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id, status, secret })
+    });
+    const lead = alleLeads.find(l => l.id === id);
+    if (lead) lead.status = status;
+  }
+
+  function esc(str) {
+    return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function formatDatum(iso) {
+    if (!iso) return '—';
+    const d = new Date(iso);
+    return d.toLocaleDateString('nl-NL', { day:'2-digit', month:'2-digit', year:'numeric' })
+      + ' ' + d.toLocaleTimeString('nl-NL', { hour:'2-digit', minute:'2-digit' });
+  }
+</script>
+</body>
+</html>
